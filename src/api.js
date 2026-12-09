@@ -1,13 +1,11 @@
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
-const API_BASE_URL = configuredApiUrl || (import.meta.env.DEV
-  ? `http://${window.location.hostname || 'localhost'}:5000/api`
-  : '');
+const API_BASE_URL = configuredApiUrl
+  ? (configuredApiUrl.endsWith('/api') ? configuredApiUrl : `${configuredApiUrl}/api`)
+  : (import.meta.env.DEV
+    ? `http://${window.location.hostname || 'localhost'}:5000/api`
+    : 'https://eldera-backend.onrender.com/api');
 
 export async function apiRequest(path, { method = 'GET', body } = {}) {
-  if (!API_BASE_URL) {
-    throw new Error('The production API URL is not configured. Set VITE_API_URL to your deployed backend URL ending in /api, then redeploy the frontend.');
-  }
-
   let response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
