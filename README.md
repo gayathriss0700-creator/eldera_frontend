@@ -56,6 +56,8 @@ The frontend and Express API must both be deployed; the local backend is not rea
 
 Confirm the API is healthy at `https://your-api-host/api/health`. If the API URL differs from the production default, add `VITE_API_URL=https://your-api-host/api` to the frontend host's production environment variables and redeploy the frontend. `VITE_API_URL` is included at build time, so changing it requires a new frontend deployment. Do not put database credentials or `JWT_SECRET` in frontend environment variables.
 
+Vercel preview deployments on `*.vercel.app` are accepted by the backend CORS configuration. Set the production frontend origin as `CLIENT_ORIGIN` on Render and redeploy after changing it.
+
 ## API structure
 
 - `backend/server.js` and `backend/src/app.js` — startup, middleware, and route mounting
